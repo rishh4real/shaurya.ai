@@ -22,6 +22,7 @@ I turn ideas into polished, useful digital experiences — from websites and lan
 
 ## Currently building
 
+- **A Square Design Studio** — Creative studio website
 - **Katrankaari** — Circular lifestyle brand
 - **India SDG Trust** — Sustainable development platform
 - **NudgeHQ** — AI-enabled team operations SaaS

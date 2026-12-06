@@ -174,6 +174,7 @@
       .ongoing-status { display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; padding: 10px 13px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; color: #bdbdb8; font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
       .ongoing-status::before { width: 6px; height: 6px; border-radius: 50%; background: #e8c43d; box-shadow: 0 0 14px rgba(232,196,61,.65); content: ''; }
       .ongoing-project { margin-top: clamp(32px, 4vw, 50px); }
+      .ongoing-video-player { width: min(520px, 100%); justify-self: end; }
       .work-modal[hidden] { display: none; }
       .work-modal { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; padding: 24px; pointer-events: none; }
       .work-modal-dialog { position: relative; width: min(760px, 100%); overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 18px; background: #101010; box-shadow: 0 28px 100px rgba(0,0,0,.55); pointer-events: auto; }
@@ -241,7 +242,7 @@
       @keyframes tool-float { from { transform: translate(-50%, -50%) translate3d(-6px, -8px, 0) rotate(-4deg); } to { transform: translate(-50%, -50%) translate3d(8px, 10px, 0) rotate(5deg); } }
       @keyframes tape-loop { 0%, 5% { opacity: 0; transform: var(--rotation) scaleX(0); } 14%, 84% { opacity: 1; transform: var(--rotation) scaleX(1); } 100% { opacity: 0; transform: var(--rotation) scaleX(0); } }
       @keyframes logo-pulse { 0% { opacity: .85; transform: scale(.55); } 75%, 100% { opacity: 0; transform: scale(1.35); } }
-      @media (max-width: 760px) { .featured-work { grid-template-columns: 1fr; gap: 28px; } .ongoing-work-heading { align-items: start; flex-direction: column; gap: 22px; } .work-preview { width: min(350px, 100%); justify-self: start; } .about-content { grid-template-columns: 1fr; gap: 36px; } .about-switcher { min-height: 580px; } .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; } .contact-primary { grid-template-columns: 1fr; gap: 24px; } .services-intro { min-height: 0; display: grid; grid-template-columns: 1fr; margin-bottom: 16px; } .services-heading { position: static; transform: none; } .services-neon-loop { position: static; width: min(190px, 48vw); justify-self: end; margin-top: -24px; margin-right: 4vw; transform: none; } .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .logo-header { align-items: start; flex-direction: column; } .logo-list { grid-template-columns: 1fr; } .logo-case, .logo-case:first-child, .logo-case:last-child { display: grid; grid-template-columns: minmax(100px, .78fr) minmax(0, 1fr); align-items: center; gap: 22px; padding: 28px 0; } .logo-case + .logo-case { border-top: 1px solid rgba(255,255,255,.34); border-left: 0; } .logo-case-number { grid-column: 1 / -1; margin: 0 0 -4px; } .logo-art { min-height: 118px; } .logo-art--elsewhere img { width: min(100%, 150px); } .logo-art--simlee img { width: min(112px, 100%); } .logo-art--katrankaari img { width: min(108px, 100%); } .logo-case h3 { margin-bottom: 7px; font-size: clamp(1.55rem, 8vw, 2.25rem); } .logo-case p { font-size: 11px; } .logo-disclaimer { flex-direction: column; gap: 8px; } .ai-panel { grid-template-columns: 1fr; gap: 34px; } .ai-title { max-width: none; } .sportsu-player { width: min(100%, 560px); } }
+      @media (max-width: 760px) { .featured-work { grid-template-columns: 1fr; gap: 28px; } .ongoing-work-heading { align-items: start; flex-direction: column; gap: 22px; } .work-preview, .ongoing-video-player { width: min(100%, 520px); justify-self: start; } .about-content { grid-template-columns: 1fr; gap: 36px; } .about-switcher { min-height: 580px; } .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; } .contact-primary { grid-template-columns: 1fr; gap: 24px; } .services-intro { min-height: 0; display: grid; grid-template-columns: 1fr; margin-bottom: 16px; } .services-heading { position: static; transform: none; } .services-neon-loop { position: static; width: min(190px, 48vw); justify-self: end; margin-top: -24px; margin-right: 4vw; transform: none; } .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .logo-header { align-items: start; flex-direction: column; } .logo-list { grid-template-columns: 1fr; } .logo-case, .logo-case:first-child, .logo-case:last-child { display: grid; grid-template-columns: minmax(100px, .78fr) minmax(0, 1fr); align-items: center; gap: 22px; padding: 28px 0; } .logo-case + .logo-case { border-top: 1px solid rgba(255,255,255,.34); border-left: 0; } .logo-case-number { grid-column: 1 / -1; margin: 0 0 -4px; } .logo-art { min-height: 118px; } .logo-art--elsewhere img { width: min(100%, 150px); } .logo-art--simlee img { width: min(112px, 100%); } .logo-art--katrankaari img { width: min(108px, 100%); } .logo-case h3 { margin-bottom: 7px; font-size: clamp(1.55rem, 8vw, 2.25rem); } .logo-case p { font-size: 11px; } .logo-disclaimer { flex-direction: column; gap: 8px; } .ai-panel { grid-template-columns: 1fr; gap: 34px; } .ai-title { max-width: none; } .sportsu-player { width: min(100%, 560px); } }
       @media (max-width: 760px) { .reviews-top { align-items: start; flex-direction: column; } .reviews-grid, .contact-list { grid-template-columns: 1fr; } .review-card { min-height: 0; } }
       @media (max-width: 640px) { .tool-orbit li:nth-child(n+7) { display: none; } .tool-orbit li { opacity: .4; } .site-nav { left: 12px; right: 12px; } .tape-1 { left: -2.25rem; } .tape-2 { right: -2.8rem; } .tape-3 { left: -3.2rem; } .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; } .service { min-height: 0; padding: 14px 0 19px; } .service-number { margin-bottom: 15px; } .service h3 { font-size: 1rem; line-height: 1.08; } .service p { font-size: 11px; line-height: 1.4; } .service-toggle { display: inline-flex; } .services-grid:not(.is-expanded) .service:nth-child(n+7) { display: none; } .partner-note { flex-direction: column; gap: 8px; } }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bloom::before, .caution-card::before, .about-section::before, .services-section::before, .work-section::before, h1, h1 span, .subhead, .internship-status, .social-nav, .tape, .tool-orbit li, .about-portrait, .about-portrait::after, .work-modal-dialog { animation: none; } h1, .subhead, .internship-status, .social-nav, .reveal { opacity: 1; transform: none; } .tape { opacity: 1; transform: var(--rotation) scaleX(1); } }
@@ -500,6 +501,24 @@
             <article class="featured-work ongoing-project">
               <div>
                 <span class="featured-work-number">01 / ONGOING CLIENT WORK</span>
+                <h3 class="featured-work-name">A Square<br />Design Studio.</h3>
+                <p class="featured-work-intro">An ongoing website build for a creative design studio, translating its visual world into an expressive digital experience.</p>
+                <p class="featured-work-detail">Private build · Launching soon</p>
+              </div>
+              <div class="sportsu-player ongoing-video-player" data-square-player>
+                <video class="sportsu-video" data-square-video muted playsinline preload="metadata" poster="/public/videos/a-square-design-studio-poster.webp">
+                  <source src="/public/videos/a-square-design-studio-demo.mp4" type="video/mp4" />
+                </video>
+                <div class="sportsu-controls">
+                  <div class="sportsu-meta"><span>A Square Design Studio · build preview</span><span class="sportsu-time" data-square-time>0:00 / 0:41</span></div>
+                  <div class="sportsu-actions"><button class="sportsu-control sportsu-control--play" type="button" data-square-play aria-label="Play video"></button></div>
+                  <label class="sportsu-progress"><span class="sr-only">Video progress</span><input type="range" min="0" max="100" value="0" step=".1" data-square-progress aria-label="Video progress" /></label>
+                </div>
+              </div>
+            </article>
+            <article class="featured-work ongoing-project">
+              <div>
+                <span class="featured-work-number">02 / ONGOING CLIENT WORK</span>
                 <h3 class="featured-work-name">Katrankaari.</h3>
                 <p class="featured-work-intro">A circular lifestyle brand re-imagining textile waste through thoughtfully designed everyday pieces.</p>
                 <a class="featured-work-link" href="https://katrankari.vercel.app/" target="_blank" rel="noreferrer">View live build ↗</a>
@@ -514,7 +533,7 @@
             </article>
             <article class="featured-work ongoing-project">
               <div>
-                <span class="featured-work-number">02 / ONGOING CLIENT WORK</span>
+                <span class="featured-work-number">03 / ONGOING CLIENT WORK</span>
                 <h3 class="featured-work-name">India SDG<br />Trust.</h3>
                 <p class="featured-work-intro">A trust bringing together partners and communities to advance sustainable development across India.</p>
                 <a class="featured-work-link" href="https://indiasdgtrust.vercel.app/" target="_blank" rel="noreferrer">View live build ↗</a>
@@ -529,7 +548,7 @@
             </article>
             <article class="featured-work ongoing-project">
               <div>
-                <span class="featured-work-number">03 / ONGOING CLIENT WORK</span>
+                <span class="featured-work-number">04 / ONGOING CLIENT WORK</span>
                 <h3 class="featured-work-name">NudgeHQ.</h3>
                 <p class="featured-work-intro">An AI-automated, full-stack SaaS platform that helps teams track progress, surface blockers, and act at the right time.</p>
                 <p class="featured-work-detail">Private local build · Launching soon</p>
@@ -881,6 +900,41 @@
         sportsuVideo.addEventListener('pause', () => { window.clearTimeout(sportsuControlsTimer); sportsuPlayer.classList.add('show-controls'); });
         ['loadedmetadata', 'timeupdate', 'play', 'pause', 'ended'].forEach((eventName) => sportsuVideo.addEventListener(eventName, syncSportsuPlayer));
         syncSportsuPlayer();
+      }
+
+      const squarePlayer = document.querySelector('[data-square-player]');
+      if (squarePlayer) {
+        const squareVideo = squarePlayer.querySelector('[data-square-video]');
+        const squarePlay = squarePlayer.querySelector('[data-square-play]');
+        const squareProgress = squarePlayer.querySelector('[data-square-progress]');
+        const squareTime = squarePlayer.querySelector('[data-square-time]');
+        let squareControlsTimer;
+        const formatSquareVideoTime = (seconds) => {
+          const safeSeconds = Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
+          return `${Math.floor(safeSeconds / 60)}:${String(Math.floor(safeSeconds % 60)).padStart(2, '0')}`;
+        };
+        const syncSquarePlayer = () => {
+          const duration = Number.isFinite(squareVideo.duration) ? squareVideo.duration : 41;
+          squareProgress.value = duration ? String((squareVideo.currentTime / duration) * 100) : '0';
+          squareTime.textContent = `${formatSquareVideoTime(squareVideo.currentTime)} / ${formatSquareVideoTime(duration)}`;
+          const playing = !squareVideo.paused && !squareVideo.ended;
+          squarePlayer.classList.toggle('is-playing', playing);
+          squarePlay.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+        };
+        const toggleSquarePlayback = () => (squareVideo.paused ? squareVideo.play() : squareVideo.pause());
+        const showSquareControls = () => {
+          squarePlayer.classList.add('show-controls');
+          window.clearTimeout(squareControlsTimer);
+          if (!squareVideo.paused) squareControlsTimer = window.setTimeout(() => squarePlayer.classList.remove('show-controls'), 2200);
+        };
+        squarePlay.addEventListener('click', toggleSquarePlayback);
+        squarePlayer.addEventListener('mousemove', showSquareControls);
+        squareVideo.addEventListener('click', showSquareControls);
+        squareProgress.addEventListener('input', () => { squareVideo.currentTime = ((squareVideo.duration || 41) * Number(squareProgress.value)) / 100; });
+        squareVideo.addEventListener('play', showSquareControls);
+        squareVideo.addEventListener('pause', () => { window.clearTimeout(squareControlsTimer); squarePlayer.classList.add('show-controls'); });
+        ['loadedmetadata', 'timeupdate', 'play', 'pause', 'ended'].forEach((eventName) => squareVideo.addEventListener(eventName, syncSquarePlayer));
+        syncSquarePlayer();
       }
 
       const workCanvas = document.querySelector('#work-bloom');
