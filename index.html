@@ -12,7 +12,7 @@
       body { margin: 0; background: #030303; overflow-x: hidden; }
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
       .bloom { --pointer-x: 50%; --pointer-y: 50%; --text-x: 0px; --text-y: 0px; position: relative; display: grid; min-height: 100svh; place-items: center; overflow: hidden; background: #030303; }
-      .bloom::before, .caution-card::before, .about-section::before, .services-section::before, .logo-section::before, .ai-section::before, .work-section::before, .reviews-section::before, .experience-section::before, .contact-section::before { position: absolute; inset: -25%; z-index: 0; background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(220,220,210,.06), transparent 19%), radial-gradient(circle at 50% 50%, rgba(120,132,184,.045), transparent 34%); content: ""; filter: blur(28px); pointer-events: none; transition: background-position .7s ease-out; animation: ambient-drift 16s ease-in-out infinite alternate; }
+      .bloom::before, .caution-card::before, .about-section::before, .services-section::before, .logo-section::before, .ai-section::before, .work-section::before, .reviews-section::before, .experience-section::before, .process-section::before, .contact-section::before { position: absolute; inset: -25%; z-index: 0; background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(220,220,210,.06), transparent 19%), radial-gradient(circle at 50% 50%, rgba(120,132,184,.045), transparent 34%); content: ""; filter: blur(28px); pointer-events: none; transition: background-position .7s ease-out; animation: ambient-drift 16s ease-in-out infinite alternate; }
       #bloom { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
       .tool-orbit { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0; list-style: none; pointer-events: none; }
       .tool-orbit li { position: absolute; top: var(--top); left: var(--left); width: var(--size, 54px); height: var(--size, 54px); display: grid; place-items: center; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.12), rgba(255,255,255,.025) 55%, rgba(255,255,255,.008)); box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 20px 50px rgba(0,0,0,.2); opacity: .63; transform: translate(-50%, -50%); animation: tool-float var(--duration, 9s) ease-in-out var(--delay, 0s) infinite alternate; }
@@ -225,6 +225,24 @@
       .experience-note { max-width: 45ch; margin: 0; color: #858580; font-size: 12px; line-height: 1.55; }
       .experience-link { display: inline-flex; align-items: center; min-height: 34px; padding: 0 0 8px; border-bottom: 1px solid rgba(255,255,255,.3); color: #e8e8e3; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-decoration: none; text-transform: uppercase; transition: border-color .25s ease, color .25s ease; }
       .experience-link:hover { border-color: #fff; color: #fff; }
+      .process-section { position: relative; overflow: hidden; padding: clamp(84px, 9vw, 132px) clamp(24px, 8vw, 140px); background: #030303; }
+      .process-content { position: relative; z-index: 2; width: min(1120px, 100%); margin: 0 auto; }
+      .process-kicker, .faq-kicker { margin: 0 0 15px; color: #8b8b87; font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+      .process-title, .faq-title { margin: 0; color: #f0f0eb; font-size: clamp(3rem, 6.4vw, 6.2rem); font-weight: 300; letter-spacing: -.08em; line-height: .85; }
+      .process-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(46px, 7vw, 76px); border-top: 1px solid rgba(255,255,255,.18); border-left: 1px solid rgba(255,255,255,.18); }
+      .process-step { min-height: clamp(188px, 19vw, 248px); padding: clamp(24px, 3.2vw, 40px); border-right: 1px solid rgba(255,255,255,.18); border-bottom: 1px solid rgba(255,255,255,.18); }
+      .process-number { display: block; margin-bottom: clamp(30px, 5vw, 64px); color: #777772; font-size: 10px; font-weight: 600; letter-spacing: .14em; }
+      .process-step h3 { margin: 0 0 11px; color: #e9e9e4; font-size: clamp(1.25rem, 2vw, 1.7rem); font-weight: 400; letter-spacing: -.055em; line-height: 1; }
+      .process-step p { max-width: 31ch; margin: 0; color: #8d8d88; font-size: 13px; line-height: 1.5; }
+      .faq-block { display: grid; grid-template-columns: minmax(230px, .58fr) minmax(0, 1fr); gap: clamp(34px, 9vw, 130px); margin-top: clamp(82px, 12vw, 156px); padding-top: clamp(28px, 5vw, 54px); border-top: 1px solid rgba(255,255,255,.18); }
+      .faq-title { max-width: 6ch; }
+      .faq-list { border-top: 1px solid rgba(255,255,255,.18); }
+      .faq-item { border-bottom: 1px solid rgba(255,255,255,.18); }
+      .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 19px 0; color: #e3e3de; font-size: clamp(1rem, 1.5vw, 1.18rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.2; cursor: pointer; list-style: none; }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after { flex: 0 0 auto; color: #9b9b96; font-size: 1.35rem; font-weight: 300; content: '+'; transition: transform .2s ease; }
+      .faq-item[open] summary::after { transform: rotate(45deg); }
+      .faq-item p { max-width: 53ch; margin: 0; padding: 0 40px 20px 0; color: #8d8d88; font-size: 13px; line-height: 1.6; }
       .contact-section { position: relative; min-height: 88svh; display: grid; place-items: center; overflow: hidden; padding: clamp(84px, 9vw, 132px) clamp(24px, 8vw, 140px); background: #030303; }
       .contact-content { position: relative; z-index: 2; width: min(780px, 100%); text-align: center; }
       .contact-kicker { margin: 0 0 15px; color: #8b8b87; font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
@@ -259,9 +277,9 @@
       @keyframes tape-loop { 0%, 5% { opacity: 0; transform: var(--rotation) scaleX(0); } 14%, 84% { opacity: 1; transform: var(--rotation) scaleX(1); } 100% { opacity: 0; transform: var(--rotation) scaleX(0); } }
       @keyframes logo-pulse { 0% { opacity: .85; transform: scale(.55); } 75%, 100% { opacity: 0; transform: scale(1.35); } }
       @media (max-width: 760px) { .featured-work { grid-template-columns: 1fr; gap: 28px; } .ongoing-work-heading { align-items: start; flex-direction: column; gap: 22px; } .work-preview, .ongoing-video-player { width: min(100%, 520px); justify-self: start; } .about-content { grid-template-columns: 1fr; gap: 36px; } .about-switcher { min-height: 580px; } .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; } .contact-primary { grid-template-columns: 1fr; gap: 24px; } .services-intro { min-height: 0; display: grid; grid-template-columns: 1fr; margin-bottom: 16px; } .services-heading { position: static; transform: none; } .services-neon-loop { position: static; width: min(190px, 48vw); justify-self: end; margin-top: -24px; margin-right: 4vw; transform: none; } .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .logo-header { align-items: start; flex-direction: column; } .logo-list { grid-template-columns: 1fr; } .logo-case, .logo-case:first-child, .logo-case:last-child { display: grid; grid-template-columns: minmax(100px, .78fr) minmax(0, 1fr); align-items: center; gap: 22px; padding: 28px 0; } .logo-case + .logo-case { border-top: 1px solid rgba(255,255,255,.34); border-left: 0; } .logo-case-number { grid-column: 1 / -1; margin: 0 0 -4px; } .logo-art { min-height: 118px; } .logo-art--elsewhere img { width: min(100%, 150px); } .logo-art--simlee img { width: min(112px, 100%); } .logo-art--katrankaari img { width: min(108px, 100%); } .logo-case h3 { margin-bottom: 7px; font-size: clamp(1.55rem, 8vw, 2.25rem); } .logo-case p { font-size: 11px; } .logo-disclaimer { flex-direction: column; gap: 8px; } .ai-panel { grid-template-columns: 1fr; gap: 34px; } .ai-title { max-width: none; } .sportsu-player { width: min(100%, 560px); } }
-      @media (max-width: 760px) { .reviews-top { align-items: start; flex-direction: column; } .reviews-grid, .contact-list { grid-template-columns: 1fr; } .review-card { min-height: 0; } .experience-top { grid-template-columns: 1fr; gap: 22px; } .experience-title { max-width: 9ch; } .experience-grid { grid-template-columns: 1fr; } .experience-footer { align-items: start; flex-direction: column; gap: 22px; } }
+      @media (max-width: 760px) { .reviews-top { align-items: start; flex-direction: column; } .reviews-grid, .contact-list { grid-template-columns: 1fr; } .review-card { min-height: 0; } .experience-top { grid-template-columns: 1fr; gap: 22px; } .experience-title { max-width: 9ch; } .experience-grid { grid-template-columns: 1fr; } .experience-footer { align-items: start; flex-direction: column; gap: 22px; } .process-steps { grid-template-columns: 1fr; } .process-step { min-height: 0; } .faq-block { grid-template-columns: 1fr; gap: 34px; } }
       @media (max-width: 640px) { .tool-orbit li:nth-child(n+7) { display: none; } .tool-orbit li { opacity: .4; } .site-nav { left: 12px; right: 12px; } .tape-1 { left: -2.25rem; } .tape-2 { right: -2.8rem; } .tape-3 { left: -3.2rem; } .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; } .service { min-height: 0; padding: 14px 0 19px; } .service-number { margin-bottom: 15px; } .service h3 { font-size: 1rem; line-height: 1.08; } .service p { font-size: 11px; line-height: 1.4; } .service-toggle { display: inline-flex; } .services-grid:not(.is-expanded) .service:nth-child(n+7) { display: none; } .partner-note { flex-direction: column; gap: 8px; } }
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bloom::before, .caution-card::before, .about-section::before, .services-section::before, .work-section::before, .experience-section::before, h1, h1 span, .subhead, .internship-status, .social-nav, .tape, .tool-orbit li, .about-portrait, .about-portrait::after, .work-modal-dialog { animation: none; } h1, .subhead, .internship-status, .social-nav, .reveal { opacity: 1; transform: none; } .tape { opacity: 1; transform: var(--rotation) scaleX(1); } }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bloom::before, .caution-card::before, .about-section::before, .services-section::before, .work-section::before, .experience-section::before, .process-section::before, h1, h1 span, .subhead, .internship-status, .social-nav, .tape, .tool-orbit li, .about-portrait, .about-portrait::after, .work-modal-dialog { animation: none; } h1, .subhead, .internship-status, .social-nav, .reveal { opacity: 1; transform: none; } .tape { opacity: 1; transform: var(--rotation) scaleX(1); } }
     </style>
   </head>
   <body>
@@ -650,6 +668,54 @@
           <div class="experience-footer">
             <p class="experience-note">Every project is scoped around the outcome, timeline, and level of support it needs — so the work fits properly from day one.</p>
             <a class="experience-link" href="#contact">Let’s discuss your project ↗</a>
+          </div>
+        </div>
+      </section>
+      <section class="process-section" id="process" aria-labelledby="process-title">
+        <canvas class="constellation" id="process-bloom" aria-hidden="true"></canvas>
+        <div class="process-content reveal">
+          <p class="process-kicker">From idea to live</p>
+          <h2 class="process-title" id="process-title">What happens next.</h2>
+          <div class="process-steps">
+            <article class="process-step">
+              <span class="process-number">01</span>
+              <h3>Share your idea.</h3>
+              <p>Tell me what you are building, who it is for, and what you want it to achieve.</p>
+            </article>
+            <article class="process-step">
+              <span class="process-number">02</span>
+              <h3>Get a clear plan.</h3>
+              <p>We align on scope, priorities, timing, and the practical next steps before work starts.</p>
+            </article>
+            <article class="process-step">
+              <span class="process-number">03</span>
+              <h3>Build, review, launch.</h3>
+              <p>I build in focused stages, share progress clearly, refine the details, and get it live.</p>
+            </article>
+          </div>
+          <div class="faq-block" aria-labelledby="faq-title">
+            <div>
+              <p class="faq-kicker">A few practical answers</p>
+              <h2 class="faq-title" id="faq-title">Questions, answered.</h2>
+            </div>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>What kind of projects do you take on?</summary>
+                <p>Websites, landing pages, full-stack products, AI automations, MVPs, and the practical digital work around launching and improving them.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Can you work with an existing design or brand?</summary>
+                <p>Yes. I can build from an existing visual direction, or help shape the design and product direction where it is still taking form.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Can you handle more than just the website?</summary>
+                <p>Yes. Depending on the project, that can include AI workflows, integrations, launch support, content direction, and ongoing refinements.</p>
+              </details>
+              <details class="faq-item">
+                <summary>What happens once the site is live?</summary>
+                <p>I stay available for the sensible next steps: small changes, refinements, improvements, and support as the product starts being used.</p>
+              </details>
+            </div>
           </div>
         </div>
       </section>
@@ -1193,6 +1259,32 @@
       }
       window.addEventListener('resize', resizeExperience);
       resizeExperience(); tickExperience();
+
+      const processCanvas = document.querySelector('#process-bloom');
+      const processContext = processCanvas.getContext('2d');
+      let processWidth, processHeight, processPoints;
+      function resizeProcess() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        processWidth = processCanvas.clientWidth; processHeight = processCanvas.clientHeight;
+        processCanvas.width = processWidth * ratio; processCanvas.height = processHeight * ratio;
+        processContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+        const amount = Math.max(58, Math.min(132, Math.floor(processWidth * processHeight / 14500)));
+        processPoints = Array.from({ length: amount }, () => ({ x: Math.random() * processWidth, y: Math.random() * processHeight, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18, r: Math.random() * 1.15 + .25 }));
+      }
+      function tickProcess() {
+        processContext.clearRect(0, 0, processWidth, processHeight);
+        for (const point of processPoints) {
+          if (!reducedMotion) { point.x += point.vx; point.y += point.vy; if (point.x < -10 || point.x > processWidth + 10) point.vx *= -1; if (point.y < -10 || point.y > processHeight + 10) point.vy *= -1; }
+        }
+        for (let i = 0; i < processPoints.length; i++) for (let j = i + 1; j < processPoints.length; j++) {
+          const a = processPoints[i], b = processPoints[j], distance = Math.hypot(a.x - b.x, a.y - b.y);
+          if (distance < 145) { processContext.beginPath(); processContext.moveTo(a.x, a.y); processContext.lineTo(b.x, b.y); processContext.strokeStyle = `rgba(180,180,174,${.15 * (1 - distance / 145)})`; processContext.lineWidth = .6; processContext.stroke(); }
+        }
+        for (const point of processPoints) { processContext.beginPath(); processContext.arc(point.x, point.y, point.r, 0, Math.PI * 2); processContext.fillStyle = 'rgba(222,222,218,.72)'; processContext.fill(); }
+        if (!reducedMotion) requestAnimationFrame(tickProcess);
+      }
+      window.addEventListener('resize', resizeProcess);
+      resizeProcess(); tickProcess();
 
       const contactCanvas = document.querySelector('#contact-bloom');
       const contactContext = contactCanvas.getContext('2d');
