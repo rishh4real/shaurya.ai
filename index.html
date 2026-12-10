@@ -796,10 +796,15 @@
       window.addEventListener('pointerleave', () => { mouse.x = -9999; mouse.y = -9999; });
       resize(); tick();
 
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); });
-      }, { threshold: .18 });
-      document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); });
+        }, { threshold: .01, rootMargin: '0px 0px -4% 0px' });
+        revealElements.forEach((element) => revealObserver.observe(element));
+      } else {
+        revealElements.forEach((element) => element.classList.add('is-visible'));
+      }
 
       const principlesCanvas = document.querySelector('#principles-bloom');
       const principlesContext = principlesCanvas.getContext('2d');
